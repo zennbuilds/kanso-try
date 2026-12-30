@@ -60,7 +60,7 @@ pub fn apply_theme(ctx: &egui::Context) {
     visuals.faint_bg_color = palette::BG_BASE;
     visuals.extreme_bg_color = palette::BG_DEEP;
     visuals.code_bg_color = palette::BG_BASE;
-    visuals.window_stroke = Stroke::new(1.0, palette::BORDER_STRONG);
+    visuals.window_stroke = Stroke::new(1.0_f32, palette::BORDER_STRONG);
     visuals.window_corner_radius = CornerRadius::same(14);
     visuals.menu_corner_radius = CornerRadius::same(10);
     visuals.window_shadow = egui::Shadow {
@@ -77,7 +77,7 @@ pub fn apply_theme(ctx: &egui::Context) {
     };
     visuals.override_text_color = Some(palette::TEXT_PRIMARY);
     visuals.selection.bg_fill = palette::ACCENT_SOFT;
-    visuals.selection.stroke = Stroke::new(1.0, palette::ACCENT_BORDER);
+    visuals.selection.stroke = Stroke::new(1.0_f32, palette::ACCENT_BORDER);
     visuals.hyperlink_color = palette::ACCENT;
     visuals.warn_fg_color = palette::AMBER;
     visuals.error_fg_color = palette::CORAL;
@@ -85,31 +85,31 @@ pub fn apply_theme(ctx: &egui::Context) {
     let round_btn = CornerRadius::same(8);
     visuals.widgets.noninteractive.bg_fill = palette::SURFACE;
     visuals.widgets.noninteractive.weak_bg_fill = Color32::TRANSPARENT;
-    visuals.widgets.noninteractive.bg_stroke = Stroke::new(1.0, palette::BORDER);
-    visuals.widgets.noninteractive.fg_stroke = Stroke::new(1.0, palette::TEXT_PRIMARY);
+    visuals.widgets.noninteractive.bg_stroke = Stroke::new(1.0_f32, palette::BORDER);
+    visuals.widgets.noninteractive.fg_stroke = Stroke::new(1.0_f32, palette::TEXT_PRIMARY);
     visuals.widgets.noninteractive.corner_radius = CornerRadius::same(10);
 
     visuals.widgets.inactive.bg_fill = palette::SURFACE_ELEVATED;
     visuals.widgets.inactive.weak_bg_fill = palette::SURFACE_ELEVATED;
-    visuals.widgets.inactive.bg_stroke = Stroke::new(1.0, palette::BORDER);
-    visuals.widgets.inactive.fg_stroke = Stroke::new(1.0, palette::TEXT_PRIMARY);
+    visuals.widgets.inactive.bg_stroke = Stroke::new(1.0_f32, palette::BORDER);
+    visuals.widgets.inactive.fg_stroke = Stroke::new(1.0_f32, palette::TEXT_PRIMARY);
     visuals.widgets.inactive.corner_radius = round_btn;
 
     visuals.widgets.hovered.bg_fill = palette::SURFACE_HOVER;
     visuals.widgets.hovered.weak_bg_fill = palette::SURFACE_HOVER;
-    visuals.widgets.hovered.bg_stroke = Stroke::new(1.0, palette::BORDER_STRONG);
-    visuals.widgets.hovered.fg_stroke = Stroke::new(1.0, palette::TEXT_PRIMARY);
+    visuals.widgets.hovered.bg_stroke = Stroke::new(1.0_f32, palette::BORDER_STRONG);
+    visuals.widgets.hovered.fg_stroke = Stroke::new(1.0_f32, palette::TEXT_PRIMARY);
     visuals.widgets.hovered.corner_radius = round_btn;
 
     visuals.widgets.active.bg_fill = palette::ACCENT_SOFT;
     visuals.widgets.active.weak_bg_fill = palette::ACCENT_SOFT;
-    visuals.widgets.active.bg_stroke = Stroke::new(1.0, palette::ACCENT_BORDER);
-    visuals.widgets.active.fg_stroke = Stroke::new(1.0, palette::ACCENT);
+    visuals.widgets.active.bg_stroke = Stroke::new(1.0_f32, palette::ACCENT_BORDER);
+    visuals.widgets.active.fg_stroke = Stroke::new(1.0_f32, palette::ACCENT);
     visuals.widgets.active.corner_radius = round_btn;
 
     visuals.widgets.open.bg_fill = palette::SURFACE_HOVER;
     visuals.widgets.open.weak_bg_fill = palette::GHOST_HOVER;
-    visuals.widgets.open.bg_stroke = Stroke::new(1.0, palette::BORDER_STRONG);
+    visuals.widgets.open.bg_stroke = Stroke::new(1.0_f32, palette::BORDER_STRONG);
     visuals.widgets.open.corner_radius = round_btn;
 
     style.visuals = visuals;
@@ -229,7 +229,7 @@ pub fn paint_kanso_logo(painter: &Painter, rect: Rect, alpha: f32) {
     painter.rect_stroke(
         rect,
         CornerRadius::same(rounding),
-        Stroke::new(1.0, border),
+        Stroke::new(1.0_f32, border),
         egui::StrokeKind::Inside,
     );
 
@@ -310,16 +310,20 @@ pub fn paint_check_badge(ui: &mut egui::Ui, done: bool) {
     let p = ui.painter();
     if done {
         p.circle_filled(c, 7.0, palette::GREEN_SOFT);
-        p.circle_stroke(c, 7.0, Stroke::new(1.0, with_alpha(palette::GREEN, 0.55)));
+        p.circle_stroke(
+            c,
+            7.0,
+            Stroke::new(1.0_f32, with_alpha(palette::GREEN, 0.55)),
+        );
         let pts = [
             Pos2::new(c.x - 3.2, c.y + 0.1),
             Pos2::new(c.x - 0.9, c.y + 2.5),
             Pos2::new(c.x + 3.4, c.y - 2.3),
         ];
-        p.line_segment([pts[0], pts[1]], Stroke::new(1.6, palette::GREEN));
-        p.line_segment([pts[1], pts[2]], Stroke::new(1.6, palette::GREEN));
+        p.line_segment([pts[0], pts[1]], Stroke::new(1.6_f32, palette::GREEN));
+        p.line_segment([pts[1], pts[2]], Stroke::new(1.6_f32, palette::GREEN));
     } else {
-        p.circle_stroke(c, 6.5, Stroke::new(1.2, palette::TEXT_DIM));
+        p.circle_stroke(c, 6.5, Stroke::new(1.2_f32, palette::TEXT_DIM));
     }
 }
 

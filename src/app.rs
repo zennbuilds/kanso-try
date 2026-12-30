@@ -1442,7 +1442,7 @@ impl TryApp {
                 if self.show_install_cmd {
                     egui::Frame::NONE
                         .fill(palette::BG_BASE)
-                        .stroke(Stroke::new(1.0, palette::BORDER))
+                        .stroke(Stroke::new(1.0_f32, palette::BORDER))
                         .corner_radius(CornerRadius::same(10))
                         .inner_margin(egui::Margin::symmetric(12, 8))
                         .show(ui, |ui| {
@@ -1531,7 +1531,7 @@ impl TryApp {
             // Status bar
             egui::Frame::NONE
                 .fill(palette::BG_BASE)
-                .stroke(Stroke::new(1.0, palette::BORDER))
+                .stroke(Stroke::new(1.0_f32, palette::BORDER))
                 .corner_radius(CornerRadius::same(12))
                 .inner_margin(egui::Margin::symmetric(14, 9))
                 .show(ui, |ui| {
@@ -1619,7 +1619,7 @@ impl TryApp {
                     ui.add_space(8.0);
                     egui::Frame::NONE
                         .fill(palette::AMBER_BG)
-                        .stroke(Stroke::new(1.0, with_alpha(palette::AMBER, 0.35)))
+                        .stroke(Stroke::new(1.0_f32, with_alpha(palette::AMBER, 0.35)))
                         .corner_radius(CornerRadius::same(12))
                         .inner_margin(egui::Margin::symmetric(12, 9))
                         .show(ui, |ui| {
@@ -1628,7 +1628,7 @@ impl TryApp {
                                 ui.add_space(6.0);
                                 egui::Frame::NONE
                                     .fill(palette::BG_BASE)
-                                    .stroke(Stroke::new(1.0, palette::BORDER))
+                                    .stroke(Stroke::new(1.0_f32, palette::BORDER))
                                     .corner_radius(CornerRadius::same(8))
                                     .inner_margin(egui::Margin::symmetric(10, 6))
                                     .show(ui, |ui| {
@@ -1681,7 +1681,7 @@ impl TryApp {
                     let inner_w = (w - 26.0).max(40.0);
                     egui::Frame::NONE
                         .fill(palette::BG_BASE)
-                        .stroke(Stroke::new(1.0, palette::BORDER))
+                        .stroke(Stroke::new(1.0_f32, palette::BORDER))
                         .corner_radius(CornerRadius::same(10))
                         .inner_margin(egui::Margin::symmetric(12, 10))
                         .show(ui, |ui| {
@@ -1927,7 +1927,7 @@ impl TryApp {
                     ui.painter().hline(
                         bar_rect.left() - 14.0..=bar_rect.right() + 14.0,
                         bar_rect.bottom(),
-                        Stroke::new(1.0, palette::BORDER),
+                        Stroke::new(1.0_f32, palette::BORDER),
                     );
                 });
         }
@@ -1996,7 +1996,7 @@ impl TryApp {
                         .show(ctx, |ui| {
                             egui::Frame::NONE
                                 .fill(palette::HUD_BG)
-                                .stroke(Stroke::new(1.0, palette::BORDER_STRONG))
+                                .stroke(Stroke::new(1.0_f32, palette::BORDER_STRONG))
                                 .corner_radius(CornerRadius::same(10))
                                 .inner_margin(egui::Margin::symmetric(6, 4))
                                 .show(ui, |ui| {
@@ -2063,7 +2063,7 @@ impl TryApp {
                         ui.painter().rect_stroke(
                             rect,
                             rounding,
-                            Stroke::new(1.0, palette::BORDER_STRONG),
+                            Stroke::new(1.0_f32, palette::BORDER_STRONG),
                             egui::StrokeKind::Inside,
                         );
                         let handle_color = if resp.hovered() {
@@ -2095,7 +2095,7 @@ impl TryApp {
                         ui.multiply_opacity(t);
                         egui::Frame::NONE
                             .fill(palette::HUD_BG)
-                            .stroke(Stroke::new(1.0, palette::BORDER_STRONG))
+                            .stroke(Stroke::new(1.0_f32, palette::BORDER_STRONG))
                             .corner_radius(CornerRadius::same(12))
                             .inner_margin(egui::Margin::symmetric(12, 6))
                             .shadow(egui::Shadow {
@@ -2365,7 +2365,7 @@ impl TryApp {
             .show(ctx, |ui| {
                 egui::Frame::NONE
                     .fill(palette::SURFACE)
-                    .stroke(Stroke::new(1.0, palette::BORDER_STRONG))
+                    .stroke(Stroke::new(1.0_f32, palette::BORDER_STRONG))
                     .corner_radius(CornerRadius::same(12))
                     .inner_margin(egui::Margin::same(12))
                     .shadow(egui::Shadow {
@@ -2508,7 +2508,7 @@ impl TryApp {
             .show(ctx, |ui| {
                 egui::Frame::NONE
                     .fill(palette::SURFACE)
-                    .stroke(Stroke::new(1.0, palette::BORDER_STRONG))
+                    .stroke(Stroke::new(1.0_f32, palette::BORDER_STRONG))
                     .corner_radius(CornerRadius::same(14))
                     .inner_margin(egui::Margin::same(16))
                     .shadow(egui::Shadow {
@@ -2558,7 +2558,7 @@ impl TryApp {
                                 } else {
                                     palette::BG_BASE
                                 })
-                                .stroke(Stroke::new(1.0, palette::BORDER))
+                                .stroke(Stroke::new(1.0_f32, palette::BORDER))
                                 .corner_radius(CornerRadius::same(10))
                                 .inner_margin(egui::Margin::symmetric(10, 8))
                                 .show(ui, |ui| {
@@ -2732,7 +2732,7 @@ impl TryApp {
             ui.add_space(16.0);
             egui::Frame::NONE
                 .fill(palette::CORAL_BG)
-                .stroke(Stroke::new(1.0, with_alpha(palette::CORAL, 0.35)))
+                .stroke(Stroke::new(1.0_f32, with_alpha(palette::CORAL, 0.35)))
                 .corner_radius(CornerRadius::same(12))
                 .inner_margin(egui::Margin::same(14))
                 .show(ui, |ui| {
@@ -2743,7 +2743,7 @@ impl TryApp {
                 ui.add_space(10.0);
                 egui::Frame::NONE
                     .fill(palette::BG_BASE)
-                    .stroke(Stroke::new(1.0, palette::BORDER))
+                    .stroke(Stroke::new(1.0_f32, palette::BORDER))
                     .corner_radius(CornerRadius::same(10))
                     .inner_margin(egui::Margin::symmetric(12, 8))
                     .show(ui, |ui| {
@@ -3040,7 +3040,10 @@ impl TryApp {
             .show(ctx, |ui| {
                 egui::Frame::NONE
                     .fill(with_alpha(palette::HUD_BG, alpha * 0.96))
-                    .stroke(Stroke::new(1.0, with_alpha(palette::BORDER_STRONG, alpha)))
+                    .stroke(Stroke::new(
+                        1.0_f32,
+                        with_alpha(palette::BORDER_STRONG, alpha),
+                    ))
                     .corner_radius(CornerRadius::same(10))
                     .inner_margin(egui::Margin::symmetric(14, 8))
                     .shadow(egui::Shadow {
@@ -3297,47 +3300,47 @@ impl ApplicationHandler<AppEvent> for TryApp {
                 self.draw_frame(event_loop);
                 return;
             }
-            WindowEvent::KeyboardInput { event: key_ev, .. } => {
-                if self.screen == Screen::Running && !self.any_overlay_open {
-                    if let PhysicalKey::Code(code) = key_ev.physical_key {
-                        let down = key_ev.state == ElementState::Pressed;
-                        if down && code == KeyCode::F11 && !key_ev.repeat {
-                            self.set_fullscreen(!self.is_fullscreen);
+            WindowEvent::KeyboardInput { event: key_ev, .. }
+                if self.screen == Screen::Running && !self.any_overlay_open =>
+            {
+                if let PhysicalKey::Code(code) = key_ev.physical_key {
+                    let down = key_ev.state == ElementState::Pressed;
+                    if down && code == KeyCode::F11 && !key_ev.repeat {
+                        self.set_fullscreen(!self.is_fullscreen);
+                        return;
+                    }
+                    if self.pointer_over_hud {
+                        return;
+                    }
+                    if self.is_captured() {
+                        let shift_held = self.pressed_guest_keys.contains(&0x2A)
+                            || self.pressed_guest_keys.contains(&0x36);
+                        if down
+                            && (code == KeyCode::ControlRight
+                                || (code == KeyCode::Escape && shift_held))
+                        {
+                            self.user_paused_grab = true;
+                            self.sync_capture();
+                            self.push_toast(format!(
+                                "{} returned to host - click VM to resume",
+                                host_meta_key()
+                            ));
                             return;
                         }
-                        if self.pointer_over_hud {
-                            return;
-                        }
-                        if self.is_captured() {
-                            let shift_held = self.pressed_guest_keys.contains(&0x2A)
-                                || self.pressed_guest_keys.contains(&0x36);
-                            if down
-                                && (code == KeyCode::ControlRight
-                                    || (code == KeyCode::Escape && shift_held))
-                            {
-                                self.user_paused_grab = true;
-                                self.sync_capture();
-                                self.push_toast(format!(
-                                    "{} returned to host - click VM to resume",
-                                    host_meta_key()
-                                ));
-                                return;
-                            }
-                        }
-                        let is_super_key = matches!(code, KeyCode::SuperLeft | KeyCode::SuperRight)
-                            || (self.kanso_key_alias && code == KeyCode::AltRight);
-                        if is_super_key && !self.is_captured() {
-                            return;
-                        }
-                        let mapped = if self.kanso_key_alias && code == KeyCode::AltRight {
-                            Some(xt::SUPER_L)
-                        } else {
-                            rfb::winit_keycode_to_xt(code)
-                        };
-                        if let Some(xt_code) = mapped {
-                            self.send_guest_key(xt_code, down);
-                            return;
-                        }
+                    }
+                    let is_super_key = matches!(code, KeyCode::SuperLeft | KeyCode::SuperRight)
+                        || (self.kanso_key_alias && code == KeyCode::AltRight);
+                    if is_super_key && !self.is_captured() {
+                        return;
+                    }
+                    let mapped = if self.kanso_key_alias && code == KeyCode::AltRight {
+                        Some(xt::SUPER_L)
+                    } else {
+                        rfb::winit_keycode_to_xt(code)
+                    };
+                    if let Some(xt_code) = mapped {
+                        self.send_guest_key(xt_code, down);
+                        return;
                     }
                 }
             }
@@ -3664,7 +3667,7 @@ fn ui_centered_card(ctx: &egui::Context, max_w: f32, content: impl FnOnce(&mut e
                 ui.add_space(top_pad);
                 let frame_resp = egui::Frame::NONE
                     .fill(palette::SURFACE)
-                    .stroke(Stroke::new(1.0, palette::BORDER))
+                    .stroke(Stroke::new(1.0_f32, palette::BORDER))
                     .corner_radius(CornerRadius::same(18))
                     .inner_margin(egui::Margin::symmetric(32, 28))
                     .shadow(egui::Shadow {

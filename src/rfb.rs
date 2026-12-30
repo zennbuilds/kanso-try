@@ -666,7 +666,7 @@ fn run_reader_loop(
                                     Some(format!("RFB pixel read error: {e}"))
                                 };
                             }
-                            for px in pixels.chunks_exact_mut(4) {
+                            for px in pixels.as_chunks_mut::<4>().0 {
                                 px[3] = 255;
                             }
                             {
@@ -1301,7 +1301,7 @@ mod tests {
 
         // Monochrome white-on-black text (gray pixels only) -> not desktop
         let mut mono = vec![0u8; usize::from(w) * usize::from(h) * 4];
-        for px in mono.chunks_exact_mut(4) {
+        for px in mono.as_chunks_mut::<4>().0 {
             px[0] = 200;
             px[1] = 200;
             px[2] = 200;
@@ -1311,7 +1311,7 @@ mod tests {
 
         // Desktop wallpaper -> ready desktop
         let mut teal = vec![0u8; usize::from(w) * usize::from(h) * 4];
-        for px in teal.chunks_exact_mut(4) {
+        for px in teal.as_chunks_mut::<4>().0 {
             px[0] = 24;
             px[1] = 88;
             px[2] = 96;
