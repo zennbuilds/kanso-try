@@ -1,0 +1,6 @@
+/target
+*.iso
+*.iso.sha256
+*.part
+.DS_Store
+Thumbs.db
