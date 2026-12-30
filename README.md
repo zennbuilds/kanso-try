@@ -2,6 +2,15 @@
 
 Try [Kanso OS](https://github.com/zennbuilds/kanso-os) live in a **native window** on **Linux, Windows, and macOS** — with zero changes to your PC.
 
+![Kanso Try running Kanso OS Live](assets/live-desktop.png)
+
+<details>
+<summary>Launcher &amp; Setup Screen</summary>
+
+![Try Kanso OS launcher window](assets/welcome.png)
+
+</details>
+
 ## Quick Start
 
 Linux / macOS:
